@@ -16,6 +16,7 @@ README.*
 ^/brew
 ^/zsh
 ^/claude
+^/agents
 ^/copilot
 ^/pi
 

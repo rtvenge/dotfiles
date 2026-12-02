@@ -21,6 +21,11 @@ if [ "$(uname)" = Darwin ]; then
   mkdir -p "$HOME/Library/Preferences"
   ln -sfn "$HOME/dotfiles/espanso" "$HOME/Library/Preferences/espanso"
 fi
+# One AGENTS.md for every coding agent; Pi's link is committed under .pi/agent
+for dest in .claude/CLAUDE.md .codex/AGENTS.md .config/opencode/AGENTS.md .copilot/copilot-instructions.md; do
+  mkdir -p "$HOME/$(dirname "$dest")"
+  ln -sfn "$HOME/dotfiles/agents/AGENTS.md" "$HOME/$dest"
+done
 
 # Install OMZ
 sh -c "$(curl -fsSL https://raw.github.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
