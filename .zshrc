@@ -4,7 +4,8 @@
 source ~/dotfiles/zsh/.private
 source ~/dotfiles/zsh/.env_vars
 source ~/dotfiles/zsh/.vars
-source $ZSH/oh-my-zsh.sh
+source ~/dotfiles/zsh/.options
+source ~/dotfiles/zsh/.plugins
 source ~/dotfiles/zsh/.alias
 source ~/dotfiles/zsh/.functions
 # check if homebrew is installed before sourcing.

@@ -24,6 +24,7 @@ elif command -v batcat 1>/dev/null 2>&1; then
   alias cat="batcat"
 fi
 alias top="htop"
+alias grep="grep --color=auto --exclude-dir={.git,.hg,.svn,.idea,.venv,node_modules}"
 alias youtube-dl="yt-dlp"
 alias lg="lazygit"
 alias ld="lazydocker"

@@ -1,0 +1,84 @@
+#!/usr/bin/env zsh
+# vim: ft=zsh
+
+# Shell behavior that oh-my-zsh used to set.
+
+###########
+# History #
+###########
+
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=50000
+SAVEHIST=10000
+setopt extended_history hist_expire_dups_first hist_ignore_dups hist_ignore_space
+setopt hist_verify share_history
+
+alias history='fc -l 1'
+alias hs='fc -l 1 | grep'
+
+###############
+# Directories #
+###############
+
+setopt auto_cd auto_pushd pushd_ignore_dups pushd_minus
+
+alias -- -='cd -'
+for index in {1..9}; do
+  alias "$index"="cd -$index"
+done
+unset index
+
+##############
+# Completion #
+##############
+
+zmodload -i zsh/complist
+setopt auto_menu complete_in_word always_to_end
+unsetopt menu_complete flow_control
+
+zstyle ':completion:*:*:*:*:*' menu select
+zstyle ':completion:*' matcher-list 'm:{[:lower:][:upper:]}={[:upper:][:lower:]}' 'r:|=*' 'l:|=* r:|=*'
+zstyle ':completion:*' special-dirs true
+zstyle ':completion:*' list-colors ''
+zstyle ':completion:*:cd:*' tag-order local-directories directory-stack path-directories
+zstyle ':completion:*' use-cache yes
+
+################
+# Line editing #
+################
+
+bindkey -e
+# Word motions stop at every punctuation mark, not just spaces.
+WORDCHARS=''
+setopt interactive_comments
+
+# Up and Down search history for lines starting with what's typed. Each key is
+# bound in both cursor modes: terminals send ^[[A normally, ^[OA in application mode.
+autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+bindkey '^[[A' up-line-or-beginning-search
+bindkey '^[OA' up-line-or-beginning-search
+bindkey '^[[B' down-line-or-beginning-search
+bindkey '^[OB' down-line-or-beginning-search
+
+bindkey '^[[H' beginning-of-line
+bindkey '^[OH' beginning-of-line
+bindkey '^[[F' end-of-line
+bindkey '^[OF' end-of-line
+bindkey '^[[3~' delete-char
+bindkey '^[[3;5~' kill-word
+bindkey '^[[1;5C' forward-word
+bindkey '^[[1;5D' backward-word
+bindkey '^[[Z' reverse-menu-complete
+bindkey '^r' history-incremental-search-backward
+bindkey ' ' magic-space
+
+autoload -Uz edit-command-line
+zle -N edit-command-line
+bindkey '^x^e' edit-command-line
+
+# Escape special characters in pasted or typed URLs.
+autoload -Uz bracketed-paste-magic url-quote-magic
+zle -N bracketed-paste bracketed-paste-magic
+zle -N self-insert url-quote-magic

@@ -1,0 +1,20 @@
+# zsh plugins, loaded by antidote from zsh/.plugins. Each line is a GitHub repo,
+# optionally narrowed to a file or folder inside it with path:.
+
+# Sets the terminal title and reports the current directory (OSC 7) so new panes
+# open in the same folder. termsupport needs omz_urlencode from functions.zsh.
+ohmyzsh/ohmyzsh path:lib/functions.zsh
+ohmyzsh/ohmyzsh path:lib/termsupport.zsh
+
+# `git flow` completion.
+ohmyzsh/ohmyzsh path:plugins/git-flow-avh
+# Runs npm, wp, composer, drush and friends inside Lando when in a Lando project.
+ohmyzsh/ohmyzsh path:plugins/lando
+# `wp` completion (and wp* aliases).
+ohmyzsh/ohmyzsh path:plugins/wp-cli
+# fzf menu for `cd <Tab>`.
+ohmyzsh/ohmyzsh path:plugins/zsh-interactive-cd
+
+zsh-users/zsh-autosuggestions
+# Last: it wraps the line-editor widgets everything above defines.
+zsh-users/zsh-syntax-highlighting

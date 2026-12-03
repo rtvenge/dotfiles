@@ -1,0 +1,34 @@
+#!/usr/bin/env zsh
+# vim: ft=zsh
+
+zsh_cache_dir="${XDG_CACHE_HOME:-$HOME/.cache}/zsh"
+[[ -d "$zsh_cache_dir" ]] || mkdir -p "$zsh_cache_dir"
+
+###############
+# Completion #
+###############
+
+# Homebrew's completions (gh, git, bun, tig, …). brew shellenv adds these only in
+# login shells.
+typeset -U fpath
+[[ -n "$HOMEBREW_PREFIX" ]] && fpath=("$HOMEBREW_PREFIX/share/zsh/site-functions" $fpath)
+
+# Before the plugins: wp-cli's completion needs compdef.
+autoload -Uz compinit && compinit -d "$zsh_cache_dir/zcompdump"
+zstyle ':completion:*' cache-path "$zsh_cache_dir/completion"
+
+###########
+# Plugins #
+###########
+
+# Homebrew on macOS; a clone in ~/.antidote elsewhere (the Pi).
+for antidote_script in "${HOMEBREW_PREFIX:-/opt/homebrew}/opt/antidote/share/antidote/antidote.zsh" "$HOME/.antidote/antidote.zsh"; do
+  if [[ -r "$antidote_script" ]]; then
+    source "$antidote_script"
+    # Clones and compiles plugins.txt into one file, rebuilt when plugins.txt changes.
+    antidote load "$HOME/dotfiles/zsh/plugins.txt" "$zsh_cache_dir/plugins.zsh"
+    break
+  fi
+done
+
+unset antidote_script zsh_cache_dir
