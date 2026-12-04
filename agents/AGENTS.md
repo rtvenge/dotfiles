@@ -17,7 +17,8 @@ These apply in every project. A project's own `CLAUDE.md` or `AGENTS.md` wins wh
 ## Comments
 
 - Code explains itself. Don't add comments that restate what the code does; rename or restructure instead.
-- Comment only what the code can't say: a workaround that would look like a mistake, an external constraint, a license.
+- Comment only what isn't obvious from the code: a hack or workaround that would look like a mistake, an external constraint, a license. Keep that comment short.
+- Write docblocks only where a linter requires them, such as PHPCS's WordPress standard. Give them the one-line summary and the tags the linter asks for (`@param`, `@return`), and nothing else: no paragraphs explaining design or intent.
 
 ## Front end
 
