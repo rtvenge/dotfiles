@@ -1,5 +1,5 @@
 import { View, div } from "gpui-kit";
-import { exec, hc, appHome, focused, machines, spaces, run, openOverlay, closeOverlay, notify, props, shared, setShared, readTextFile, window as app } from "herdr";
+import { exec, hc, appHome, focused, machines, panes, spaces, run, openOverlay, closeOverlay, notify, props, shared, setShared, readTextFile, window as app } from "herdr";
 import {
   MOD_LABEL, MOD_NAME, REPO_LABEL, SPACE_LABEL,
   normalizeRoot, firstLine, findInstance, planCleanup, parseSettings, executableFor,
@@ -127,6 +127,14 @@ async function repoRoot(machine, cwd, lowercase) {
   return { raw, key: normalizeRoot(raw, lowercase) };
 }
 
+// An agent tab rooted above the project (~/devroot) would open the parent repo;
+// prefer the folder of a sibling pane in this space that sits inside it.
+function projectFolder(space, cwd) {
+  const tabs = new Set(space.tabs.map(t => t.id));
+  const prefix = cwd.endsWith("/") ? cwd : `${cwd}/`;
+  return panes().find(p => tabs.has(p.tab) && p.cwd?.startsWith(prefix))?.cwd ?? cwd;
+}
+
 async function locate() {
   const now = focused();
   const space = spaces().find(s => s.id === now?.space);
@@ -134,7 +142,7 @@ async function locate() {
   if (!now.cwd) throw new Problem("warning", "Folder unknown", "The active pane has no known folder.");
   const machine = space.machine;
   const localWindows = machine == null && app().platform === "windows";
-  const [settings, root] = await Promise.all([readSettings(), repoRoot(machine, now.cwd, localWindows)]);
+  const [settings, root] = await Promise.all([readSettings(), repoRoot(machine, projectFolder(space, now.cwd), localWindows)]);
   return { space: space.id, machine, localWindows, settings, root, previousPane: now.pane };
 }
 
