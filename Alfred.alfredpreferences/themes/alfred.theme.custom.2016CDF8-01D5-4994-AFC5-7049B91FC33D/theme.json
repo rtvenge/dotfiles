@@ -1,0 +1,61 @@
+{
+  "alfredtheme" : {
+    "result" : {
+      "textSpacing" : 4,
+      "subtext" : {
+        "size" : 11,
+        "colorSelected" : "#FFC543FF",
+        "font" : "Helvetica Neue",
+        "color" : "#868686FF"
+      },
+      "shortcut" : {
+        "size" : 16,
+        "colorSelected" : "#FFC543FF",
+        "font" : "Helvetica",
+        "color" : "#909090FF"
+      },
+      "backgroundSelected" : "#394751FF",
+      "text" : {
+        "size" : 16,
+        "colorSelected" : "#FFFFFFFF",
+        "font" : "Helvetica",
+        "color" : "#868686FF"
+      },
+      "iconPaddingHorizontal" : 5,
+      "paddingVertical" : 4,
+      "iconSize" : 40
+    },
+    "search" : {
+      "paddingVertical" : 2,
+      "background" : "#1C415CFF",
+      "spacing" : 10,
+      "text" : {
+        "size" : 24,
+        "colorSelected" : "#000000FF",
+        "font" : "Helvetica",
+        "color" : "#FFC543FF"
+      },
+      "backgroundSelected" : "#B2D7FFFF"
+    },
+    "window" : {
+      "color" : "#222E38FF",
+      "paddingHorizontal" : 10,
+      "width" : 500,
+      "borderPadding" : 10,
+      "borderColor" : "#17334600",
+      "blur" : 0,
+      "roundness" : 0,
+      "paddingVertical" : 10
+    },
+    "credit" : "Wes Bos \/ Nicolas Goerlach",
+    "separator" : {
+      "color" : "#1C2C35FF",
+      "thickness" : 1
+    },
+    "scrollbar" : {
+      "color" : "#394751FF",
+      "thickness" : 2
+    },
+    "name" : "Cobalt2 (v2)"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "alfredtheme" : {
+    "result" : {
+      "textSpacing" : 7,
+      "subtext" : {
+        "size" : 12,
+        "colorSelected" : "#FFC543FF",
+        "font" : "System",
+        "color" : "#868686FF"
+      },
+      "shortcut" : {
+        "size" : 16,
+        "colorSelected" : "#FFC543FF",
+        "font" : "System",
+        "color" : "#909090FF"
+      },
+      "backgroundSelected" : "#394751FF",
+      "text" : {
+        "size" : 21,
+        "colorSelected" : "#FFFFFFFF",
+        "font" : "System",
+        "color" : "#868686FF"
+      },
+      "iconPaddingHorizontal" : 5,
+      "paddingVertical" : 8,
+      "iconSize" : 43
+    },
+    "search" : {
+      "paddingVertical" : 0,
+      "background" : "#1C415CFF",
+      "spacing" : 10,
+      "text" : {
+        "size" : 34,
+        "colorSelected" : "#000000FF",
+        "font" : "System",
+        "color" : "#FFC543FF"
+      },
+      "backgroundSelected" : "#B2D7FFFF"
+    },
+    "window" : {
+      "color" : "#222E38FF",
+      "paddingHorizontal" : 10,
+      "width" : 500,
+      "borderPadding" : 10,
+      "borderColor" : "#17334600",
+      "blur" : 0,
+      "roundness" : 0,
+      "paddingVertical" : 12
+    },
+    "credit" : "Ryan Tvenge",
+    "separator" : {
+      "color" : "#1C2C35FF",
+      "thickness" : 1
+    },
+    "scrollbar" : {
+      "color" : "#394751FF",
+      "thickness" : 2
+    },
+    "name" : "Cobalt2 (v2.1)"
+  }
+}

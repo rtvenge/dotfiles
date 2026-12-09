@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>currentthemeuid</key>
+	<string>theme.custom.DDF2F428-90D3-44EB-967B-92D9BB81F920</string>
+	<key>darkthemeuid</key>
+	<string>theme.custom.DDF2F428-90D3-44EB-967B-92D9BB81F920</string>
+	<key>theme</key>
+	<string>alfred.theme.custom.03AF9B56-2B79-44BD-A6D6-61E3346771D2</string>
+</dict>
+</plist>

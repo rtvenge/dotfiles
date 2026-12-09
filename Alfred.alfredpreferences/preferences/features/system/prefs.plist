@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ejectBlacklist</key>
+	<array>
+		<string>HoverBookSD</string>
+		<string>MobileBackups</string>
+	</array>
+	<key>ejectKeywordEnabled</key>
+	<true/>
+	<key>ejectallKeyword</key>
+	<string>eject</string>
+	<key>ejectallKeywordEnabled</key>
+	<true/>
+	<key>emptytrashKeywordEnabled</key>
+	<false/>
+	<key>hideKeywordEnabled</key>
+	<false/>
+	<key>quitallConfirm</key>
+	<true/>
+	<key>restartConfirm</key>
+	<true/>
+	<key>screensaverKeywordEnabled</key>
+	<false/>
+	<key>shutdownConfirm</key>
+	<true/>
+</dict>
+</plist>
