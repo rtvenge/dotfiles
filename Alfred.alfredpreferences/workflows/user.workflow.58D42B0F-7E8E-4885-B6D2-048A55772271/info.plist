@@ -117,7 +117,7 @@
 				<string></string>
 				<key>scopes</key>
 				<array>
-					<string>~/Dropbox/Hoverboard</string>
+					<string>~/OpenCloud/Hoverboard</string>
 				</array>
 				<key>sortmode</key>
 				<integer>0</integer>

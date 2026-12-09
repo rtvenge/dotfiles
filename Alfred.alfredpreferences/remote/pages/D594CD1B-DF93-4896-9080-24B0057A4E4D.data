@@ -248,7 +248,7 @@
 			<key>actionconfig</key>
 			<dict>
 				<key>path</key>
-				<string>~/Dropbox/Screenshots</string>
+				<string>~/OpenCloud/Screenshots</string>
 			</dict>
 			<key>actionuid</key>
 			<string>remote.alfred.launchfile</string>

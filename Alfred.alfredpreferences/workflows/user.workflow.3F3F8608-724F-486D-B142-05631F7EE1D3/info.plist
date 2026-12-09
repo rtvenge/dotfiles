@@ -115,7 +115,7 @@
 				<string></string>
 				<key>scopes</key>
 				<array>
-					<string>~/Dropbox/HomeDocuments</string>
+					<string>~/OpenCloud/HomeDocuments</string>
 				</array>
 				<key>subtext</key>
 				<string>Show only folders within HomeDocuments Folder</string>

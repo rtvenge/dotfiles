@@ -74,9 +74,9 @@
 				<key>escaping</key>
 				<integer>102</integer>
 				<key>script</key>
-				<string>cp -R ~/Dropbox/Hoverboard/clients/_starterclient ~/Dropbox/Hoverboard/clients/{query}
+				<string>cp -R ~/OpenCloud/Hoverboard/clients/_starterclient ~/OpenCloud/Hoverboard/clients/{query}
 
-open ~/Dropbox/Hoverboard/clients/{query}</string>
+open ~/OpenCloud/Hoverboard/clients/{query}</string>
 				<key>scriptargtype</key>
 				<integer>0</integer>
 				<key>scriptfile</key>

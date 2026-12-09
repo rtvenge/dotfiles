@@ -130,7 +130,7 @@
 				<string></string>
 				<key>scopes</key>
 				<array>
-					<string>~/Dropbox/Hoverboard/clients</string>
+					<string>~/OpenCloud/Hoverboard/clients</string>
 				</array>
 				<key>sortmode</key>
 				<integer>0</integer>
@@ -196,8 +196,8 @@
 				<key>script</key>
 				<string>query=$1
 
-cp -R ~/Dropbox/Hoverboard/clients/_starterclient ~/Dropbox/Hoverboard/clients/$query
-open ~/Dropbox/Hoverboard/clients/$query</string>
+cp -R ~/OpenCloud/Hoverboard/clients/_starterclient ~/OpenCloud/Hoverboard/clients/$query
+open ~/OpenCloud/Hoverboard/clients/$query</string>
 				<key>scriptargtype</key>
 				<integer>1</integer>
 				<key>scriptfile</key>

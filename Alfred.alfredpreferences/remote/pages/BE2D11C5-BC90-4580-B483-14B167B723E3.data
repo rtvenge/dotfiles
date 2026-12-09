@@ -156,7 +156,7 @@
 			<key>actionconfig</key>
 			<dict>
 				<key>path</key>
-				<string>~/Dropbox/Hoverboard/clients/StelterCompany/sites/Bowling-Green</string>
+				<string>~/OpenCloud/Hoverboard/clients/StelterCompany/sites/Bowling-Green</string>
 			</dict>
 			<key>actionuid</key>
 			<string>remote.alfred.launchfile</string>
@@ -171,7 +171,7 @@
 			<key>actionconfig</key>
 			<dict>
 				<key>path</key>
-				<string>~/Dropbox/Hoverboard/clients/StelterCompany/global</string>
+				<string>~/OpenCloud/Hoverboard/clients/StelterCompany/global</string>
 			</dict>
 			<key>actionuid</key>
 			<string>remote.alfred.launchfile</string>
@@ -249,7 +249,7 @@
 			<key>actionconfig</key>
 			<dict>
 				<key>path</key>
-				<string>~/Dropbox/Hoverboard/clients/StelterCompany</string>
+				<string>~/OpenCloud/Hoverboard/clients/StelterCompany</string>
 			</dict>
 			<key>actionuid</key>
 			<string>remote.alfred.launchfile</string>
