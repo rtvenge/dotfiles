@@ -60,3 +60,13 @@ omp() {
 }
 
 llama-stop() { pkill -f "llama-server.*qwen-local" && echo "Stopped."; }
+
+# Secrets live in the 1Password Environment "API Credential".
+# Machines without the 1Password CLI, like the Pi, get plain nvim.
+if (( $+commands[op] )); then
+  nvim() {
+    op run --environment tkwk4mok3oypfod6qg6fq6mqiq -- sh -c '
+      [ -n "$ANTHROPIC_API_KEY" ] || { echo "ANTHROPIC_API_KEY is missing from the 1Password Environment \"API Credential\"." >&2; exit 1; }
+      exec nvim "$@"' nvim "$@"
+  }
+fi

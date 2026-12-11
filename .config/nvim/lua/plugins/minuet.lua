@@ -6,8 +6,8 @@
 -- context now goes to Anthropic on every prediction -- for a model that is
 -- actually worth accepting.
 --
--- Requires ANTHROPIC_API_KEY in the environment. It belongs in zsh/.private,
--- which .gitignore already excludes; never in a tracked file. Create the key at
+-- Requires ANTHROPIC_API_KEY in the environment. The nvim wrapper in
+-- zsh/.functions loads it from 1Password; never put it in a tracked file. Create the key at
 -- console.anthropic.com under the default workspace.
 --
 -- Cost, because this one bills per keystroke-ish: Haiku 4.5 is $1/MTok in,
