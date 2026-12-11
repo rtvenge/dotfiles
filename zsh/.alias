@@ -28,4 +28,4 @@ alias grep="grep --color=auto --exclude-dir={.git,.hg,.svn,.idea,.venv,node_modu
 alias youtube-dl="yt-dlp"
 alias lg="lazygit"
 alias ld="lazydocker"
-alias dockerpull=docker compose pull && docker compose down && docker compose up
+alias dockerpull="docker compose pull && docker compose down && docker compose up"
