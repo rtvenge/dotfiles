@@ -1,0 +1,53 @@
+#!/usr/bin/env zsh
+# Updates Homebrew, App Store apps, global npm packages, uv tools and zsh plugins.
+# Runs every Monday from ~/Library/LaunchAgents/com.ryan.weekly-update.plist;
+# safe to run by hand. Output goes to ~/Library/Logs/weekly-update.log.
+
+export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+export HOMEBREW_NO_ENV_HINTS=1
+export MAS_NO_AUTO_INDEX=1
+
+failed=()
+
+step() {
+  local name=$1; shift
+  print "\n==> $name ($(date '+%H:%M:%S'))"
+  "$@" || failed+=("$name")
+}
+
+print "=== Weekly update: $(date) ==="
+
+step "brew update" brew update
+step "brew upgrade" brew upgrade
+step "brew cleanup" brew cleanup --prune=30
+
+if command -v mas >/dev/null; then
+  step "App Store" mas upgrade
+fi
+
+if [[ -s $HOME/.nvm/nvm.sh ]]; then
+  source "$HOME/.nvm/nvm.sh"
+  step "npm globals" npm update -g
+fi
+
+if command -v uv >/dev/null; then
+  step "uv tools" uv tool upgrade --all
+fi
+
+antidote_zsh="$(brew --prefix)/opt/antidote/share/antidote/antidote.zsh"
+if [[ -r $antidote_zsh ]]; then
+  source "$antidote_zsh"
+  step "zsh plugins" antidote update
+fi
+
+# macOS updates need a restart and admin rights, so only report them.
+print "\n==> macOS updates"
+softwareupdate --list 2>&1
+
+if (( ${#failed} )); then
+  message="Failed: ${(j:, :)failed}. See ~/Library/Logs/weekly-update.log"
+else
+  message="Everything is up to date."
+fi
+print "\n=== Done: $message ==="
+osascript -e "display notification \"$message\" with title \"Weekly update\""
