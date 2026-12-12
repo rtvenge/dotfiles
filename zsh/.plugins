@@ -26,7 +26,7 @@ for antidote_script in "${HOMEBREW_PREFIX:-/opt/homebrew}/opt/antidote/share/ant
   if [[ -r "$antidote_script" ]]; then
     source "$antidote_script"
     # Clones and compiles plugins.txt into one file, rebuilt when plugins.txt changes.
-    antidote load "$HOME/dotfiles/zsh/plugins.txt" "$zsh_cache_dir/plugins.zsh"
+    antidote load "$HOME/devroot/dotfiles/zsh/plugins.txt" "$zsh_cache_dir/plugins.zsh"
     break
   fi
 done

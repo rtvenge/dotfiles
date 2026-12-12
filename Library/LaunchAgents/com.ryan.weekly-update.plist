@@ -7,7 +7,7 @@
   <array>
     <string>/bin/zsh</string>
     <string>-c</string>
-    <string>exec "$HOME/dotfiles/bin/weekly-update"</string>
+    <string>exec "$HOME/devroot/dotfiles/bin/weekly-update"</string>
   </array>
   <key>StartCalendarInterval</key>
   <dict>

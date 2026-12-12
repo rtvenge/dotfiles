@@ -38,7 +38,7 @@
   },
   "statusLine": {
     "type": "command",
-    "command": "$HOME/dotfiles/copilot/statusline.sh",
+    "command": "$HOME/devroot/dotfiles/copilot/statusline.sh",
     "padding": 1
   }
 }

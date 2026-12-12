@@ -1,4 +1,4 @@
-# What `stow -d ~/dotfiles -t ~ .` must NOT link into ~. Each line is a Perl
+# What `stow -d ~/devroot/dotfiles -t ~ .` must NOT link into ~. Each line is a Perl
 # regex matched against a file or folder name (or a path starting with /,
 # from the repo root). Having this file turns off stow's built-in ignore list,
 # so .git and friends are listed here too.
@@ -11,7 +11,7 @@
 README.*
 
 # Repo-only folders: scripts, package lists, and files that tools read from
-# ~/dotfiles/... by path (zsh sources, statusline scripts).
+# ~/devroot/dotfiles/... by path (zsh sources, statusline scripts).
 ^/bin
 ^/brew
 ^/zsh

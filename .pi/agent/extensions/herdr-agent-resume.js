@@ -2,7 +2,7 @@
 // Notes this Pi session on its Herdr terminal. The installer writes the script path.
 import { spawnSync } from "node:child_process";
 
-const script = "/Users/ryantvenge/dotfiles/.config/herdr-app/mods/agent-resume/agent_resume.py";
+const script = "/Users/ryantvenge/devroot/dotfiles/.config/herdr-app/mods/agent-resume/agent_resume.py";
 let noted = "";
 
 function note(_event, ctx) {
