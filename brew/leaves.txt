@@ -49,7 +49,6 @@ srt
 stow
 tesseract
 tig
-tmux
 verapdf
 wget
 yarn

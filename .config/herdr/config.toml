@@ -1,7 +1,6 @@
 onboarding = false
 # herdr configuration
 # Lives at ~/.config/herdr/config.toml (symlinked from dotfiles/.config/herdr)
-# Migrated from tmux (Oh My Tmux + catppuccin mocha), see .config/tmux/tmux.conf.local
 
 [theme]
 name = "catppuccin"
@@ -11,12 +10,12 @@ auto_switch = true
 dark_name = "catppuccin"        # herdr's built-in catppuccin is Mocha
 light_name = "catppuccin-latte"
 
-# Scoped to .dark on purpose. These are the Mocha values from
-# tmux_conf_theme_colour_*; as a bare [theme.custom] they applied to *both*
-# appearances and would paint Mocha hexes over Latte in light mode.
+# Scoped to .dark on purpose. These are Mocha values; as a bare [theme.custom]
+# they applied to *both* appearances and would paint Mocha hexes over Latte in
+# light mode.
 [theme.custom.dark]
 panel_bg = "#1e1e2e" # base
-accent = "#89b4fa"   # blue - matches tmux_conf_theme_pane_active_border / current window
+accent = "#89b4fa"   # blue
 red = "#f38ba8"
 green = "#a6e3a1"
 blue = "#89b4fa"
@@ -26,8 +25,7 @@ yellow = "#f9e2af"
 accent = "#89b4fa"
 mouse_capture = true       # you had `set -g mouse on`
 
-# Right edge of the tab bar -- the old tmux status-right (tmux.conf.local:274),
-# which ran weather / uptime / time / hostname. herdr has native types for
+# Right edge of the tab bar. herdr has native types for
 # datetime and hostname; weather and uptime come from bin/herdr-status, because
 # a `command` entry is the only hook for anything herdr doesn't model itself.
 # Entries render on the herdr server and refresh independently.

@@ -26,10 +26,6 @@ README.*
 # Not under ~ on macOS: linked by hand in bin/systemsetup.sh.
 ^/espanso
 
-# Leftovers from Hyper.
-package\.json
-\.hyper_plugins
-versions\.json
 
 # Instructions for coding agents in this repo; ~/CLAUDE.md would load in every
 # session started from ~.

@@ -83,7 +83,6 @@ brew cask install fantastical
 brew cask install superduper
 brew cask install 1password
 brew cask install transmit
-brew cask install hyper
 
 # Remove outdated versions from the cellar
 brew cleanup

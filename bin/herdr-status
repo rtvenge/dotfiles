@@ -2,8 +2,7 @@
 #
 # herdr-status — status entries for herdr's tab bar right edge.
 #
-# Ports the pieces of the old tmux status-right (tmux.conf.local:274) that
-# herdr has no built-in type for. herdr ships zoom/hostname/datetime/text
+# Covers what herdr has no built-in type for. herdr ships zoom/hostname/datetime/text
 # natively; these are the rest.
 #
 # Each entry is a `type = "command"` in ui.tab_bar_right, refreshed on its own
