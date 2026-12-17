@@ -1,11 +1,10 @@
 {
-  "defaultModel": "gemma4:e2b-mlx",
-  "defaultProvider": "ollama",
+  "defaultModel": "qwen-local",
+  "defaultProvider": "llamacpp",
   "enabledModels": [
     "anthropic/claude-fable-5",
     "anthropic/claude-opus-5",
-    "lmstudio/lfm2.5-8b-a1b-mlx",
-    "lmstudio/qwen3.8-27b-mtplx-optimized-speed"
+    "llamacpp/qwen-local"
   ],
   "lastChangelogVersion": "0.84.2",
   "theme": "catppuccin-mocha",
