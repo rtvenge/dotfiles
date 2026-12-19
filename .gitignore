@@ -61,6 +61,9 @@ private.yml
 .config/herdr-app/mods/peek/
 .config/herdr-app/mods/picker/
 .config/herdr-app/mods/prompt/
+.config/herdr-app/mods/sheet-pane/
+.config/herdr-app/mods/sheet-side/
+.config/herdr-app/mods/sheet-tabs/
 .config/herdr-app/mods/spaces/
 .config/herdr-app/mods/tabs/
 .config/herdr-app/mods/terminals-bar/
