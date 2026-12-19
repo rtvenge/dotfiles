@@ -55,7 +55,10 @@
               },
               "min": 90,
               "content": {
-                "mod": "better-sidebar"
+                "mod": "sheet-side",
+                "props": {
+                  "part": "spaces"
+                }
               }
             },
             {
@@ -66,9 +69,9 @@
               },
               "min": 90,
               "content": {
-                "mod": "better-sidebar",
+                "mod": "sheet-side",
                 "props": {
-                  "view": "agents"
+                  "part": "agents"
                 }
               }
             }
@@ -81,9 +84,9 @@
             "px": 37
           },
           "content": {
-            "mod": "better-sidebar",
+            "mod": "sheet-side",
             "props": {
-              "view": "footer"
+              "part": "foot"
             }
           }
         }
