@@ -217,7 +217,6 @@
 				<integer>0</integer>
 				<key>relatedApps</key>
 				<array>
-					<string>dev.herdr.app</string>
 					<string>com.mitchellh.ghostty</string>
 				</array>
 				<key>relatedAppsMode</key>
@@ -270,7 +269,6 @@
 				<integer>0</integer>
 				<key>relatedApps</key>
 				<array>
-					<string>dev.herdr.app</string>
 					<string>com.mitchellh.ghostty</string>
 				</array>
 				<key>relatedAppsMode</key>
@@ -323,7 +321,6 @@
 				<integer>0</integer>
 				<key>relatedApps</key>
 				<array>
-					<string>dev.herdr.app</string>
 					<string>com.mitchellh.ghostty</string>
 				</array>
 				<key>relatedAppsMode</key>
@@ -376,7 +373,6 @@
 				<integer>0</integer>
 				<key>relatedApps</key>
 				<array>
-					<string>dev.herdr.app</string>
 					<string>com.mitchellh.ghostty</string>
 				</array>
 				<key>relatedAppsMode</key>
@@ -446,7 +442,6 @@
 				<integer>0</integer>
 				<key>relatedApps</key>
 				<array>
-					<string>dev.herdr.app</string>
 					<string>com.mitchellh.ghostty</string>
 				</array>
 				<key>relatedAppsMode</key>
@@ -516,7 +511,6 @@
 				<integer>0</integer>
 				<key>relatedApps</key>
 				<array>
-					<string>dev.herdr.app</string>
 					<string>com.mitchellh.ghostty</string>
 				</array>
 				<key>relatedAppsMode</key>
@@ -569,7 +563,6 @@
 				<integer>0</integer>
 				<key>relatedApps</key>
 				<array>
-					<string>dev.herdr.app</string>
 					<string>com.mitchellh.ghostty</string>
 				</array>
 				<key>relatedAppsMode</key>
@@ -605,7 +598,6 @@
 				<integer>0</integer>
 				<key>relatedApps</key>
 				<array>
-					<string>dev.herdr.app</string>
 					<string>com.mitchellh.ghostty</string>
 				</array>
 				<key>relatedAppsMode</key>
@@ -675,7 +667,6 @@
 				<integer>0</integer>
 				<key>relatedApps</key>
 				<array>
-					<string>dev.herdr.app</string>
 					<string>com.mitchellh.ghostty</string>
 				</array>
 				<key>relatedAppsMode</key>
