@@ -1,1 +1,21 @@
-{"place": "none", "title": "Lazydocker", "overlay": {"kind": "window", "frame": "none", "width": 1, "height": 1}}
+{
+  "place": "none",
+  "title": "Lazydocker",
+  "overlay": {
+    "kind": "window",
+    "frame": "none",
+    "width": 1,
+    "height": 1
+  },
+  "palette": [
+    {
+      "title": "Lazydocker",
+      "command": "mod.open",
+      "args": {
+        "name": "float-lazydocker"
+      },
+      "group": "Tools",
+      "words": "docker containers"
+    }
+  ]
+}

@@ -1,1 +1,21 @@
-{"place": "none", "title": "htop", "overlay": {"kind": "window", "frame": "none", "width": 1, "height": 1}}
+{
+  "place": "none",
+  "title": "htop",
+  "overlay": {
+    "kind": "window",
+    "frame": "none",
+    "width": 1,
+    "height": 1
+  },
+  "palette": [
+    {
+      "title": "htop",
+      "command": "mod.open",
+      "args": {
+        "name": "float-htop"
+      },
+      "group": "Tools",
+      "words": "processes cpu memory top"
+    }
+  ]
+}

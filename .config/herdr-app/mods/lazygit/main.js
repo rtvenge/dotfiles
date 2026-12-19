@@ -8,6 +8,8 @@ import {
 const MEMORY = "__lazygit_float_v1";
 const STATE_KEY = "lazygit.v1";
 const LEASE_MS = 15000;
+const HEARTBEAT_MS = 500;
+const STALE_MS = 2000;
 
 // Runner copies close after one toggle, so state that must outlive them lives here.
 function memory() {
@@ -191,11 +193,28 @@ function hide(dialog) {
 
 function show(target, address) {
   const overlay = openOverlay(dialogSpec(address));
-  memory().dialog = { overlay, terminal: address, previousPane: target.previousPane };
+  memory().dialog = { overlay, terminal: address, previousPane: target.previousPane, alive: Date.now() };
+}
+
+// The dialog can go without its sentinel's close() running (it is skipped for hidden copies),
+// so trust only a recent heartbeat from the sentinel.
+function shownDialog() {
+  const mem = memory();
+  if (mem.dialog && !(Date.now() - mem.dialog.alive <= STALE_MS)) mem.dialog = null;
+  return mem.dialog;
+}
+
+async function heartbeat(terminal, cx) {
+  for (;;) {
+    const dialog = memory().dialog;
+    if (dialog?.terminal !== terminal) return;
+    dialog.alive = Date.now();
+    await cx.sleep(HEARTBEAT_MS);
+  }
 }
 
 async function toggle() {
-  const dialog = memory().dialog;
+  const dialog = shownDialog();
   if (dialog) {
     hide(dialog);
     await cleanup(await listInstances(), null);
@@ -218,6 +237,8 @@ async function toggle() {
 
 async function runToggle(owner, cx) {
   try {
+    // A runner the palette opens starts as the palette closes; host calls made in that moment never settle.
+    await cx.sleep(50);
     await claim(cx, owner);
     await toggle();
   } catch (error) {
@@ -236,7 +257,10 @@ async function runToggle(owner, cx) {
 export default class Lazygit extends View {
   init(_props, cx) {
     this.copy = props() ?? {};
-    if (this.copy.role === "sentinel") return;
+    if (this.copy.role === "sentinel") {
+      cx.spawn(cx => heartbeat(this.copy.terminal, cx));
+      return;
+    }
     const owner = this.copy.overlay;
     if (owner) cx.spawn(cx => runToggle(owner, cx));
   }

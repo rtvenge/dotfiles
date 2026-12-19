@@ -11,6 +11,8 @@ import TOOL from "./tool.js";
 const NAME = TOOL.mod; // this folder's name: overlays and labels use it
 const IDLE_MS = 30 * 60 * 1000;
 const LEASE_MS = 15000;
+const HEARTBEAT_MS = 500;
+const STALE_MS = 2000;
 const STATE = `${NAME}.v1`; // shared: { hiddenAt: { address: ms } }
 const MEMORY = `__${NAME.replace(/-/g, "_")}_v1`;
 
@@ -120,7 +122,24 @@ function show(target, address) {
       { type: "block", content: { terminal: address } },
     ] },
   });
-  memory().dialog = { overlay, terminal: address, previousPane: target.previousPane };
+  memory().dialog = { overlay, terminal: address, previousPane: target.previousPane, alive: Date.now() };
+}
+
+// The dialog can go without its sentinel's close() running (it is skipped for hidden copies),
+// so trust only a recent heartbeat from the sentinel.
+function shownDialog() {
+  const m = memory();
+  if (m.dialog && !(Date.now() - m.dialog.alive <= STALE_MS)) m.dialog = null;
+  return m.dialog;
+}
+
+async function heartbeat(terminal, cx) {
+  for (;;) {
+    const dialog = memory().dialog;
+    if (dialog?.terminal !== terminal) return;
+    dialog.alive = Date.now();
+    await cx.sleep(HEARTBEAT_MS);
+  }
 }
 
 function hide(dialog) {
@@ -130,7 +149,7 @@ function hide(dialog) {
 }
 
 async function toggle() {
-  const dialog = memory().dialog;
+  const dialog = shownDialog();
   if (dialog) { hide(dialog); await cleanup(await instances(), null); return; }
   const [terminals, located] = await Promise.all([
     instances(),
@@ -149,11 +168,12 @@ async function toggle() {
 export default class Float extends View {
   init(_props, cx) {
     this.copy = props() ?? {};
-    if (this.copy.role === "sentinel") return;
+    if (this.copy.role === "sentinel") { cx.spawn((cx) => heartbeat(this.copy.terminal, cx)); return; }
     const owner = this.copy.overlay;
     if (!owner) return;
     cx.spawn(async (cx) => {
-      try { await claim(cx, owner); await toggle(); }
+      // A runner the palette opens starts as the palette closes; host calls made in that moment never settle.
+      try { await cx.sleep(50); await claim(cx, owner); await toggle(); }
       catch (e) {
         const p = e instanceof Problem;
         notify({ title: p ? e.title : TOOL.title, body: String(e?.message ?? e), level: p ? e.level : "error" });

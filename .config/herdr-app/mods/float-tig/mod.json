@@ -1,1 +1,21 @@
-{"place": "none", "title": "Tig", "overlay": {"kind": "window", "frame": "none", "width": 1, "height": 1}}
+{
+  "place": "none",
+  "title": "Tig",
+  "overlay": {
+    "kind": "window",
+    "frame": "none",
+    "width": 1,
+    "height": 1
+  },
+  "palette": [
+    {
+      "title": "Tig",
+      "command": "mod.open",
+      "args": {
+        "name": "float-tig"
+      },
+      "group": "Tools",
+      "words": "git log history"
+    }
+  ]
+}

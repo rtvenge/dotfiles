@@ -1,1 +1,21 @@
-{"place": "none", "title": "Yazi", "overlay": {"kind": "window", "frame": "none", "width": 1, "height": 1}}
+{
+  "place": "none",
+  "title": "Yazi",
+  "overlay": {
+    "kind": "window",
+    "frame": "none",
+    "width": 1,
+    "height": 1
+  },
+  "palette": [
+    {
+      "title": "Yazi",
+      "command": "mod.open",
+      "args": {
+        "name": "float-yazi"
+      },
+      "group": "Tools",
+      "words": "files browse folder"
+    }
+  ]
+}
